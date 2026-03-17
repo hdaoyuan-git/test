@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>沭阳城市视觉升级汇报方案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mo: '#121212', // 墨黑
+                        hua: '#2E7D32', // 花木绿
+                        zhi: '#1976D2', // 数智蓝
+                        jin: '#D4AF37', // 暖金
+                        mi: '#F5F2E9', // 米白底色
+                    },
+                    fontFamily: {
+                        sans: ['Source Han Sans CN', 'PingFang SC', 'sans-serif'],
+                        song: ['Source Han Serif CN', 'SimSun', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'slide-down': 'slideDown 0.8s ease-out forwards',
+                        'line-grow': 'lineGrow 2s ease-out forwards',
+                        'stroke': 'stroke 3s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        slideDown: {
+                            '0%': { transform: 'translateY(-30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        lineGrow: {
+                            '0%': { strokeDashoffset: '1000' },
+                            '100%': { strokeDashoffset: '0' },
+                        },
+                        stroke: {
+                            '0%': { strokeDashoffset: '100%' },
+                            '100%': { strokeDashoffset: '0' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .page-hidden {
+                display: none;
+            }
+            .page-active {
+                display: flex;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+            .bg-gradient-shuyang {
+                background: linear-gradient(135deg, #F5F2E9 0%, #E8F5E9 50%, #E3F2FD 100%);
+            }
+            .stroke-animate {
+                stroke-dasharray: 1000;
+                stroke-dashoffset: 1000;
+            }
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #fff;
+        }
+        .swiper-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 10%;
+        }
+        .slide-content {
+            width: 100%;
+            max-width: 1200px;
+            z-index: 10;
+        }
+        .bg-decor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            opacity: 0.08;
+        }
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.1);
+            color: #121212;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            background: rgba(0,0,0,0.2);
+        }
+        .nav-prev {
+            left: 20px;
+        }
+        .nav-next {
+            right: 20px;
+        }
+        .pagination {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 999;
+        }
+        .pagination-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .pagination-dot.active {
+            width: 30px;
+            border-radius: 5px;
+            background: #2E7D32;
+        }
+    </style>
+</head>
+<body>
+    <div class="swiper-container">
+        <!-- 翻页按钮 -->
+        <div class="nav-btn nav-prev" id="prevBtn">
+            <i class="fa fa-angle-left text-2xl"></i>
+        </div>
+        <div class="nav-btn nav-next" id="nextBtn">
+            <i class="fa fa-angle-right text-2xl"></i>
+        </div>
+
+        <!-- 页码指示器 -->
+        <div class="pagination" id="pagination"></div>
+
+        <!-- PPT页面 -->
+        <!-- 第1页 封面 -->
+        <div class="slide page-active bg-gradient-shuyang" data-index="0">
+            <div class="bg-decor">
+                <svg width="100%" height="100%" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0,540 C300,400 600,680 960,540 C1320,400 1620,680 1920,540" stroke="#2E7D32" stroke-width="2" class="stroke-animate animate-line-grow" fill="none"/>
+                    <path d="M200,1080 C400,800 600,900 800,600" stroke="#121212" stroke-width="3" class="stroke-animate animate-stroke" fill="none"/>
+                    <path d="M1120,200 C1300,400 1500,300 1720,480" stroke="#1976D2" stroke-width="2" class="stroke-animate animate-line-grow" fill="none"/>
+                </svg>
+            </div>
+            <div class="slide-content text-center">
+                <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-song font-bold text-mo animate-slide-down text-shadow mb-6">
+                    沭阳城市视觉升级汇报方案
+                </h1>
+                <p class="text-[clamp(1.2rem,3vw,2rem)] text-hua font-medium animate-fade-in opacity-0" style="animation-delay: 0.5s;">
+                    花香墨韵 · 数智生长
+                </p>
+                <p class="text-gray-600 mt-12 animate-fade-in opacity-0" style="animation-delay: 0.8s;">
+                    2026年
+                </p>
+            </div>
+        </div>
+
+        <!-- 第2页 序言 时代背景 -->
+        <div class="slide page-hidden bg-white" data-index="1">
+            <div class="bg-decor">
+                <svg width="100%" height="100%" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M100,100 L100,980" stroke="#2E7D32" stroke-width="1" class="stroke-animate" fill="none"/>
+                    <path d="M1820,100 L1820,980" stroke="#121212" stroke-width="1" class="stroke-animate" fill="none"/>
+                </svg>
+            </div>
+            <div class="slide-content">
+                <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-song font-bold text-mo border-l-4 border-hua pl-6 mb-12 animate-slide-down">
+                    序言：城市视觉体系重塑的时代背景
+                </h2>
+                <div class="space-y-6 text-[clamp(1rem,2vw,1.25rem)] leading-relaxed text-gray-700">
+                    <p class="animate-slide-up opacity-0" style="animation-delay: 0.3s;">
+                        中国城镇化进程进入高质量发展的“下半场”，以文化软实力和视觉辨识度为核心的城市综合竞争愈演愈烈。
+                    </p>
+                    <p class="animate-slide-up opacity-0" style="animation-delay: 0.5s;">
+                        沭阳，作为江苏省乃至全国县域经济的佼佼者，正处于从“苏北领先”迈向“全方位区域副中心城市”的关键跨越期。城市品牌资产的沉淀，依赖于视觉语言的系统化与稳定性。
+                    </p>
+                    <p class="animate-slide-up opacity-0" style="animation-delay: 0.7s;">
+                        沭阳在“花木之乡”“书法之乡”“虞姬故里”多重符号加持下，视觉底色既有文明温情，又有风骨雅致。伴随工业总产值突破与未来产业布局的雄心，原有视觉表达必须在全县发展大棋盘中，完成全新布局。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第3页 核心痛点与战略愿景 总述 -->
+        <div class="slide page-hidden bg-gradient-shuyang" data-index="2">
+            <div class="slide-content">
+                <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-song font-bold text-mo text-center mb-16 animate-slide-down">
+                    一、核心痛点与战略愿景
+                </h2>
+                <p class="text-center text-[clamp(1rem,2vw,1.25rem)] text-gray-700 max-w-3xl mx-auto animate-fade-in opacity-0" style="animation-delay: 0.3s;">
+                    与宣传部的沟通必须超越简单的“视觉美化”，深入到城市发展的治理逻辑中，解决三大核心痛点，实现城市品牌的系统性升级
+                </p>
+            </div>
+        </div>
+
+        <!-- 第4页 痛点1 品牌识别多头化与模糊化 -->
+        <div class="slide page-hidden bg-white" data-index="3">
+            <div class="bg-decor">
+                <svg width="100%" height="100%" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M300,800 C600,700 900,900 1200,750 C1500,600 1800,800 1920,700" stroke="#2E7D32" stroke-width="2" class="stroke-animate" fill="none" opacity="0.1"/>
+                </svg>
+            </div>
+            <div class="slide-content">
+                <h3 class="text-[clamp(1.5rem,3vw,2.2rem)] font-song font-bold text-mo mb-10 animate-slide-down">
+                    痛点1：品牌识别度的「多头化」与「模糊化」
+                </h3>
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 animate-slide-up opacity-0" style="animation-delay: 0.3s;">
+                    <div class="space-y-6 text-[clamp(1rem,2vw,1.2rem)] leading-relaxed">
+                        <p>
+                            沭阳拥有多个极具含金量的国家级名片：<span class="font-bold text-hua">中国花木之乡</span>、<span class="font-bold text-mo">全国书法之乡</span>、<span class="font-bold text-jin">历史悠久的虞姬故里</span>。
+                        </p>
+                        <p>
+                            但在视觉传达层面，这些符号往往<span class="font-bold text-red-600">各自为政，缺乏统一的视觉母体</span>。外界感知沭阳时，只能碎片化接收到“卖花”或“写字”等单一标签，难以形成“全方位领先区域副中心”的宏观认知。
+                        </p>
+                        <p class="text-hua font-medium">
+                            核心诉求：通过视觉升级，将碎片化的文化符号整合为一套具备“政府高度”的视觉体系，使每一个触点都能释放出一致的城市能量。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第5页 痛点2 传统表达触网新生 -->
+        <div class="slide page-hidden bg-white" data-index="4">
+            <div class="bg-decor">
+                <svg width="100%" height="100%" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M100,300 C400,200 600,400 960,300 C1320,200 1600,400 1920,300" stroke="#1976D2" stroke-width="2" class="stroke-animate" fill="none" opacity="0.1"/>
+                </svg>
+            </div>
+            <div class="slide-content">
+                <h3 class="text-[clamp(1.5rem,3vw,2.2rem)] font-song font-bold text-mo mb-10 animate-slide-down">
+                    痛点2：让传统表达「触网」新生
+                </h3>
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 animate-slide-up opacity-0" style="animation-delay: 0.3s;">
+                    <p class="text-[clamp(1rem,2vw,1.2rem)] leading-relaxed">
+                        在文旅产业快速发展、城市产业结构向数智化、现代化剧烈转型的背景下，沭阳的视觉表达亟需打破传统线下传播的边界，完成“触网”新生的升级变革，<span class="font-bold text-zhi">让传统文化符号与现代网络传播语境深度融合</span>，适配短视频、新媒体、线上文旅等全新传播场景，让城市形象突破地域限制，实现全网破圈。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第6页 痛点3 政治高度与民生温情 -->
+        <div class="slide page-hidden bg-white" data-index="5">
+            <div class="bg-decor">
+                <svg width="100%" height="100%" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M200,200 L200,900" stroke="#121212" stroke-width="1" class="stroke-animate" fill="none" opacity="0.1"/>
+                    <path d="M1720,200 L1720,900" stroke="#121212" stroke-width="1" class="stroke-animate" fill="none" opacity="0.1"/>
+                </svg>
+            </div>
+            <div class="slide-content">
+                <h3 class="text-[clamp(1.5rem,3vw,2.2rem)] font-song font-bold text-mo mb-10 animate-slide-down">
+                    痛点3：政治高度下的民生温情表达
+                </h3>
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 animate-slide-up opacity-0" style="animation-delay: 0.3s;">
+                    <p class="text-[clamp(1rem,2vw,1.2rem)] leading-relaxed mb-6">
+                        视觉升级也是另一种“政绩显化”与“方向指引”。视觉系统在公共空间的应用中，必须能够让市民产生强烈的获得感与归属感。
+                    </p>
+                    <p class="text-[clamp(1rem,2vw,1.2rem)] leading-relaxed font-bold text-jin">
+                        这种“上接天线、下接地气”的要求，意味着设计方案既要符合相关决策部署的政治定位，又要具备人文关怀的触感，实现政府导向与市民认同的双向统一。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第7页 视觉口号 总述 -->
+        <div class="slide page-hidden bg-gradient-shuyang" data-index="6">
+            <div class="slide-content">
+                <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-song font-bold text-mo text-center mb-12 animate-slide-down">
+                    二、视觉口号（Visual Slogan）的提炼
+                </h2>
+                <p class="text-center text-[clamp(1rem,2vw,1.25rem)] text-gray-700 max-w-3xl mx-auto animate-fade-in opacity-0" style="animation-delay: 0.3s;">
+                    视觉口号是整个设计的灵魂，它必须具备极强的画面感与感召力，不仅是直观表达，更代表着城市核心理念的输出
+                </p>
+            </div>
+        </div>
+
+        <!-- 第8页 口号方案1 主推 -->
+        <div class="slide page-hidden bg-white" data-index="7">
+            <div class="bg-decor">
+                <svg width="100%" height="100%" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0,800 C400,600 800,900 1200,700 C1600,500 1920,750 1920,750" stroke="#2E7D32" stroke-width="2" class="stroke-animate" fill="none" opacity="0.1"/>
+                    <path d="M0,300 C400,500 800,200 1200,400 C1600,600 1920,350 1920,350" stroke="#1976D2" stroke-width="2" class="stroke-animate" fill="none" opacity="0.1"/>
+                </svg>
+            </div>
+            <div class="slide-content">
+                <div class="text-center mb-10 animate-slide-down">
+                    <span class="inline-block px-4 py-1 rounded-full bg-hua/10 text-hua text-sm font-medium mb-4">主推方案</span>
+                    <h3 class="text-[clamp(1.8rem,4vw,3.5rem)] font-song font-bold text-mo">
+                        沭阳：花香墨韵，数智生长
+                    </h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-2xl shadow-md p-6 border border-hua/20 animate-slide-up opacity-0" style="animation-delay: 0.3s;">
+                        <h4 class="text-xl font-bold text-hua mb-4">「花香墨韵」</h4>
+                        <p class="text-gray-700 leading-relaxed">
+                            精准概括了“花木之乡”与“书法之乡”的核心特征，唤醒人们对沭阳最直观的审美联想。<br>
+                            <span class="text-gray-500 text-sm mt-2 block">视觉转化：对应色彩的饱和度与线条的韵律感</span>
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-md p-6 border border-zhi/20 animate-slide-up opacity-0" style="animation-delay: 0.5s;">
+                        <h4 class="text-xl font-bold text-zhi mb-4">「数智生长」</h4>
+                        <p class="text-gray-700 leading-relaxed">
+                            不仅代表产业的“增长”，更代表城市品牌的“生命力”，契合沭阳数智化、现代化的产业转型方向。<br>
+                            <span class="text-gray-500 text-sm mt-2 block">视觉转化：对应参数化图形、光影动感与极简的现代材料</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第9页 口号方案2 文旅国风 -->
+        <div class="slide page-hidden bg-white" data-index="8">
+            <div class="slide-content">
+                <div class="text-center mb-10 animate-slide-down">
+                    <span class="inline-block px-4 py-1 rounded-full bg-jin/10 text-jin text-sm font-medium mb-4">文旅国风方案</span>
+                    <h3 class="text-[clamp(1.8rem,4vw,3.5rem)] font-song font-bold text-mo">
+                        沭阳：一入花乡，墨香戏韵醉心房
+                    </h3>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-jin/20 animate-slide-up opacity-0" style="animation-delay: 0.3s;">
+                    <p class="text-[clamp(1rem,2vw,1.2rem)] leading-relaxed mb-6">
+                        核心理念：捆绑「中国花木之乡+书法之乡+淮海戏之乡」三大国家级名片，勾勒出沭阳兼具自然之美与人文传奇的城市底色。
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        视觉转化：对应柔美的曲线形态与典雅的国风色彩体系，适配文旅宣传、非遗传播等场景。
+                    </p>
+                    <div class="space-y-2 text-jin font-medium">
+                        <p>配套口号备选：</p>
+                        <p>· 花乡墨韵，戏暖沭阳</p>
+                        <p>· 来沭阳，入目，入耳，入心</p>
+                        <p>· 花木之乡，虞姬故里，发展福地，大美沭阳欢迎您！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第10页 口号方案3 年轻化网感 -->
+        <div class="slide page-hidden bg-white" data-index="9">
+            <div class="slide-content">
+                <div class="text-center mb-10 animate-slide-down">
+                    <span class="inline-block px-4 py-1 rounded-full bg-zhi/10 text-zhi text-sm font-medium mb-4">年轻化网感方案</span>
+                    <h3 class="text-[clamp(1.8rem,4vw,3.5rem)] font-song font-bold text-mo">
+                        沭阳：风景在路上，答案在沭阳
+                    </h3>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-zhi/20 animate-slide-up opacity-0" style="animation-delay: 0.3s;">
+                    <p class="text-[clamp(1rem,2vw,1.2rem)] leading-relaxed mb-6">
+                        核心理念：贴合当下网络传播语境，以文艺化、年轻化的表达，兼顾画面感与情感共鸣，契合当代游客的审美与传播需求，打造易记、易传的迎宾标语。
+                    </p>
+                    <div class="space-y-2 text-zhi font-medium mt-8">
+                        <p>配套口号备选：</p>
+                        <p>· 路过全世界，终点在沭阳</p>
+                        <p>· 风遇花乡，心向沭阳</p>
+                        <p>· 风里有花，梦里是沭阳</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第11页 口号方案4+5 宏观+政民 -->
+        <div class="slide page-hidden bg-white" data-index="10">
+            <div class="slide-content">
+                <h3 class="text-[clamp(1.5rem,3vw,2.2rem)] font-song font-bold text-mo mb-10 animate-slide-down text-center">
+                    补充方案：宏观叙事与政务正向表达
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-2xl shadow-md p-6 border border-mo/10 animate-slide-up opacity-0" style="animation-delay: 0.3s;">
+                        <h4 class="text-xl font-bold text-mo mb-4">方案4：宏观大气版</h4>
+                        <p class="text-2xl font-song font-bold mb-4">一脉薪火承古今，一城锦绣迎嘉宾</p>
+                        <p class="text-gray-700 leading-relaxed">
+                            核心理念：宏观视角，涵盖文化、非遗、花木的整体形象，全方位展现沭阳的大美风貌，适配城市对外接待、大型活动等正式场景。
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-md p-6 border border-mo/10 animate-slide-up opacity-0" style="animation-delay: 0.5s;">
+                        <h4 class="text-xl font-bold text-mo mb-4">方案5：政务正向版</h4>
+                        <p class="text-2xl font-song font-bold mb-4">政兴民和，筑梦沭阳</p>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            核心理念：紧扣国家发展政策，结合沭阳发展建设的政治成果与民生实绩，传递政通人和、聚力发展、惠泽民生的城市发展新貌。
+                        </p>
+                        <div class="text-sm text-gray-600 space-y-1">
+                            <p>· 政通人和绘新卷，花乡沭阳谱华章</p>
+                            <p>· 发展为民生，花乡万象新</p>
+                            <p>· 初心绘就振兴卷，花乡沭阳向未来</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第12页 口号视觉延展策略 -->
+        <div class="slide page-hidden bg-gradient-shuyang" data-index="11">
+            <div class="bg-decor">
+                <svg width="100%" height="100%" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M100,540 C500,300 700,780 960,540 C1220,300 1420,780 1820,540" stroke="#2E7D32" stroke-width="2" class="stroke-animate animate-line-grow" fill="none" opacity="0.2"/>
+                </svg>
+            </div>
+            <div class="slide-content">
+                <h3 class="text-[clamp(1.5rem,3vw,2.2rem)] font-song font-bold text-mo mb-12 animate-slide-down">
+                    口号的视觉延展策略（以「花香墨韵，数智生长」为例）
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 animate-float animate-slide-up opacity-0" style="animation-delay: 0.3s;">
+                        <div class="w-12 h-12 rounded-full bg-hua/10 text-hua flex items-center justify-center mb-4">
+                            <i class="fa fa-paint-brush text-xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-mo mb-4">平面维度</h4>
+                        <p class="text-gray-700 leading-relaxed">
+                            将口号转化为标准字组，结合书法笔触与几何切割，形成Logo的辅助图形，可应用于公文、宣传物料、导视系统等全场景。
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg p-6 animate-float animate-slide-up opacity-0" style="animation-delay: 0.5s; animation-delay: 0.5s;">
+                        <div class="w-12 h-12 rounded-full bg-jin/10 text-jin flex items-center justify-center mb-4">
+                            <i class="fa fa-building text-xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-mo mb-4">空间维度</h4>
+                        <p class="text-gray-700 leading-relaxed">
+                            在城市主要入口，通过雕塑形式呈现“生长”的姿态，利用光影投射展现“墨韵”的意境，让城市口号成为可感知的公共空间地标。
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg p-6 animate-float animate-slide-up opacity-0" style="animation-delay: 0.7s; animation-delay: 0.7s;">
+                        <div class="w-12 h-12 rounded-full bg-zhi/10 text-zhi flex items-center justify-center mb-4">
+                            <i class="fa fa-video-camera text-xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-mo mb-4">动态维度</h4>
+                        <p class="text-gray-700 leading-relaxed">
+                            在城市宣传片中，以“一朵花的绽放”连接到“数据的跳动”，视觉化表达“数智生长”的内涵，适配短视频、新媒体等线上传播场景。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第13页 视觉DNA 总述 -->
+        <div class="slide page-hidden bg-white" data-index="12">
+            <div class="slide-content">
+                <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-song font-bold text-mo text-center mb-12 animate-slide-down">
+                    三、寻找沭阳的视觉DNA
+                </h2>
+                <p class="text-center text-[clamp(1rem,2vw,1.25rem)] text-gray-700 max-w-3xl mx-auto animate-fade-in opacity-0" style="animation-delay: 0.3s;">
+                    在动笔设计前，必须对沭阳的在地文化进行“考古式”挖掘与“艺术化”抽象。视觉符号如果不根植于本土土壤，便会沦为苍白的“现代主义堆砌”。
+                </p>
+            </div>
+        </div>
+
+        <!-- 第14页 视觉DNA 花木文明 -->
+        <div class="slide page-hidden bg-white" data-index="13">
+            <div class="bg-decor">
+                <svg width="100%" height="100%" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M100,1080 C300,800 400,900 500,600 C600,300 700,450 800,200" stroke="#2E7D32" stroke-width="2" class="stroke-animate animate-line-grow" fill="none" opacity="0.1"/>
+                    <path d="M1120,200 C1220,450 1320,300 1420,600 C1520,900 1620,800 1820,1080" stroke="#2E7D32" stroke-width="2" class="stroke-animate animate-line-grow" fill="none" opacity="0.1"/>
+                </svg>
+            </div>
+            <div class="slide-content">
+                <h3 class="text-[clamp(1.5rem,3vw,2.5rem)] font-song font-bold text-mo mb-10 animate-slide-down">
+                    花木文明：从「绿色底片」到「生长的线条」
+                </h3>
+                <div class="space-y-6 text-[clamp(1rem,2vw,1.2rem)] leading-relaxed text-gray-700">
+                    <p class="animate-slide-up opacity-0" style="animation-delay: 0.3s;">
+                        沭阳花木种植历史悠久，在视觉挖掘中，花木不应仅仅是具体的花朵或盆景形象，而应被提炼为一种<span class="font-bold text-hua">「无限生长的律动」</span>。
+                    </p>
+                    <p class="animate-slide-up opacity-0" style="animation-delay: 0.5s;">
+                        这种线条可以转化为建筑的立面元素、公共空间的导视纹样，甚至是政府公文的标准装饰线，实现视觉符号的全场景渗透，让花木基因融入城市肌理。
+                    </p>
+                    <p class="animate-slide-up opacity-0" style="animation-delay: 0.7s;">
+                        花木的色彩体系也需从单纯的“叶绿”扩展为涵盖四季的“大地色系”，象征沭阳美丽经济的多样性与韧性，适配不同场景的视觉应用需求。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第15页 结论 核心价值 -->
+        <div class="slide page-hidden bg-gradient-shuyang" data-index="14">
+            <div class="bg-decor">
+                <svg width="100%" height="100%" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0,540 C500,300 700,780 960,540 C1220,300 1420,780 1920,540" stroke="#2E7D32" stroke-width="2" class="stroke-animate animate-line-grow" fill="none" opacity="0.2"/>
+                    <path d="M0,200 C500,400 700,100 960,300 C1220,500 1420,200 1920,300" stroke="#121212" stroke-width="2" class="stroke-animate animate-line-grow" fill="none" opacity="0.1"/>
+                    <path d="M0,880 C500,680 700,980 960,780 C1220,580 1420,880 1920,780" stroke="#1976D2" stroke-width="2" class="stroke-animate animate-line-grow" fill="none" opacity="0.1"/>
+                </svg>
+            </div>
+            <div class="slide-content">
+                <h2 class="text-[clamp(1.8rem,4vw,3rem)] font-song font-bold text-mo text-center mb-12 animate-slide-down">
+                    结论：视觉升级，沭阳跨越式发展的助推器
+                </h2>
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-8 animate-slide-up opacity-0" style="animation-delay: 0.3s;">
+                    <p class="text-[clamp(1rem,2vw,1.25rem)] leading-relaxed text-gray-700 mb-6">
+                        沭阳的城市视觉升级项目，绝非一场简单的“面子工程”，而是基于深刻政治定位、文化自觉与产业洞察的品牌战役。
+                    </p>
+                    <p class="text-[clamp(1rem,2vw,1.25rem)] leading-relaxed text-gray-700">
+                        在后续的实施中，我们将以“花香墨韵，数智生长”为核心灵魂，将沭阳的每一寸物理空间转化为品牌资产的触点。视觉体系将如同一条隐形的丝线，将这些看似孤立的点串联成一个生动的、可感知的、具备全省竞争力的「沭阳形象」。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第16页 结束页 -->
+        <div class="slide page-hidden bg-mo" data-index="15">
+            <div class="bg-decor">
+                <svg width="100%" height="100%" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0,540 C500,300 700,780 960,540 C1220,300 1420,780 1920,540" stroke="#fff" stroke-width="1" class="stroke-animate animate-line-grow" fill="none" opacity="0.1"/>
+                </svg>
+            </div>
+            <div class="slide-content text-center">
+                <h2 class="text-[clamp(2.5rem,8vw,5rem)] font-song font-bold text-white animate-fade-in mb-6">
+                    感谢聆听
+                </h2>
+                <p class="text-[clamp(1.2rem,3vw,2rem)] text-white/70 font-medium animate-fade-in opacity-0" style="animation-delay: 0.5s;">
+                    大美沭阳 · 共启新篇
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面控制逻辑
+        const slides = document.querySelectorAll('.slide');
+        const pagination = document.getElementById('pagination');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+
+        // 生成页码点
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('pagination-dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            pagination.appendChild(dot);
+        }
+        const dots = document.querySelectorAll('.pagination-dot');
+
+        // 切换页面函数
+        function goToSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+            // 隐藏所有页面
+            slides.forEach(slide => {
+                slide.classList.remove('page-active');
+                slide.classList.add('page-hidden');
+            });
+            // 显示当前页面
+            slides[index].classList.remove('page-hidden');
+            slides[index].classList.add('page-active');
+            // 更新页码
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+            // 更新当前索引
+            currentIndex = index;
+            // 重新触发动画
+            const animatedElements = slides[index].querySelectorAll('.animate-fade-in, .animate-slide-up, .animate-slide-down, .animate-line-grow, .animate-stroke');
+            animatedElements.forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight; // 触发重绘
+                el.style.animation = null;
+            });
+        }
+
+        // 翻页事件
+        prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+        // 键盘左右键翻页
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
+            if (e.key === 'ArrowRight') goToSlide(currentIndex + 1);
+            // 空格翻页
+            if (e.key === ' ') {
+                e.preventDefault();
+                goToSlide(currentIndex + 1);
+            }
+        });
+
+        // 全屏适配
+        document.addEventListener('dblclick', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        });
+    </script>
+</body>
+</html>
